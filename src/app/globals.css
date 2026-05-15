@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Light theme (default) ── */
+:root,
+[data-theme="light"] {
+  --bg:          #ffffff;
+  --bg-2:        #f5f5f5;
+  --bg-3:        #eeeeee;
+  --card:        #ffffff;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text:        #111111;
+  --text-2:      #444444;
+  --text-muted:  #777777;
+  --green:       #16a34a;
+  --green-light: #22c55e;
+  --green-bg:    rgba(22, 163, 74, 0.08);
+  --green-border:rgba(22, 163, 74, 0.25);
+  --header-bg:   rgba(255, 255, 255, 0.92);
+  --header-border: rgba(0, 0, 0, 0.08);
+  --shadow:      0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.10);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --bg:          #080808;
+  --bg-2:        #111111;
+  --bg-3:        #1c1c1c;
+  --card:        #1c1c1c;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text:        #f0f0f0;
+  --text-2:      #cccccc;
+  --text-muted:  #888888;
+  --green:       #4ade80;
+  --green-light: #86efac;
+  --green-bg:    rgba(42, 107, 42, 0.15);
+  --green-border:rgba(74, 222, 128, 0.25);
+  --header-bg:   rgba(8, 8, 8, 0.92);
+  --header-border: rgba(255, 255, 255, 0.08);
+  --shadow:      0 1px 3px rgba(0,0,0,0.4);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  transition: background 0.25s, color 0.25s;
 }
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+/* ── Gradient text ── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card hover glow ── */
+.card-glow:hover { box-shadow: 0 0 28px var(--green-bg); }
+
+/* ── Pannellum ── */
+.pnlm-container { border-radius: 12px; }
+.pnlm-load-button { background: var(--green) !important; }
+
+/* ── Leaflet dark tile filter ── */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.7) saturate(0.6);
+}
+[data-theme="light"] .leaflet-tile-pane {
+  filter: brightness(1) saturate(0.9);
+}
+
+/* ── Leaflet tooltip ── */
+.leaflet-tooltip-custom {
+  background: var(--card) !important;
+  border: 1px solid var(--green-border) !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  box-shadow: var(--shadow) !important;
+}
+.leaflet-tooltip-custom::before { display: none !important; }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+
+/* ── Utility: theme-aware text colours ── */
+.t-primary  { color: var(--text); }
+.t-secondary { color: var(--text-2); }
+.t-muted    { color: var(--text-muted); }
+.t-green    { color: var(--green); }
+.bg-card    { background: var(--card); }
+.bg-app     { background: var(--bg); }
+.bg-app-2   { background: var(--bg-2); }
+.border-theme { border-color: var(--card-border); }
