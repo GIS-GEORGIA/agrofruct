@@ -1,3 +1,17 @@
+export type Scene = {
+  url: string;
+  thumbnail?: string;
+  label: string;
+  labelKa: string;
+};
+
+export type Hotspot = {
+  pitch: number;
+  yaw: number;
+  text: string;
+  textKa: string;
+};
+
 export type Company = {
   id: string;
   name: string;
@@ -12,6 +26,9 @@ export type Company = {
   description: string;
   descriptionKa: string;
   panoramaUrl: string;
+  scenes?: Scene[];
+  youtubeUrl?: string;
+  hotspots?: Hotspot[];
   phone?: string;
   email?: string;
   website?: string;
@@ -31,6 +48,16 @@ export const companies: Company[] = [
     description: "One of Georgia's leading apple and grape producers in the heart of Kakheti wine region.",
     descriptionKa: "საქართველოს წამყვანი ვაშლისა და ყურძნის მწარმოებელი კახეთის სამეურნეო ზონაში.",
     panoramaUrl: "https://pannellum.org/images/alma.jpg",
+    scenes: [
+      { url: "https://pannellum.org/images/alma.jpg",      label: "Orchard Overview",  labelKa: "ბაღის ხედი" },
+      { url: "https://pannellum.org/images/bma.jpg",       label: "Packing House",     labelKa: "შეფუთვის სახლი" },
+      { url: "https://pannellum.org/images/tunnel.jpg",    label: "Cold Storage",      labelKa: "ცივი სარდაფი" },
+    ],
+    youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    hotspots: [
+      { pitch: -5,  yaw: 30,  text: "Apple trees — Gala variety, 8 years old", textKa: "ვაშლის ხეები — Gala ჯიში, 8 წლის" },
+      { pitch: 2,   yaw: 160, text: "Drip irrigation system (EU-funded)",      textKa: "წვეთოვანი სარწყავი სისტემა (EU)" },
+    ],
     phone: "+995 32 212 34 56",
     email: "info@kakhetian.ge",
   },

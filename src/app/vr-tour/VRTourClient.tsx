@@ -120,7 +120,11 @@ export default function VRTourClient() {
 
           {/* Map + Detail */}
           <div className="lg:col-span-2 flex flex-col gap-6">
-            <div className="rounded-2xl overflow-hidden border" style={{ height: "420px", borderColor: "var(--card-border)" }}>
+            {/* რუკა იმალება VR-ის დროს — Leaflet-ის z-index VRViewer-ზე მაღლა არ ჩანდეს */}
+            <div
+              className="rounded-2xl overflow-hidden border"
+              style={{ height: "420px", borderColor: "var(--card-border)", visibility: vrActive ? "hidden" : "visible" }}
+            >
               <CompanyMap companies={companies} selected={selectedId} onSelect={setSelectedId} />
             </div>
 
@@ -212,9 +216,16 @@ export default function VRTourClient() {
 
       {vrActive && selectedCompany && (
         <VRViewer
-          panoramaUrl={selectedCompany.panoramaUrl}
+          scenes={
+            selectedCompany.scenes ?? [
+              { url: selectedCompany.panoramaUrl, label: "Main View", labelKa: "მთავარი ხედი" },
+            ]
+          }
           companyName={selectedCompany.name}
+          youtubeUrl={selectedCompany.youtubeUrl}
+          hotspots={selectedCompany.hotspots}
           onClose={() => setVrActive(false)}
+          lang={lang}
         />
       )}
     </div>

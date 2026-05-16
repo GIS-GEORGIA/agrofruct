@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { news } from "@/data/news";
 import { useApp } from "@/contexts/AppContext";
 
@@ -40,9 +42,10 @@ export default function NewsPage() {
           {news.slice(0, 1).map((item) => {
             const colors = categoryColorMap[item.category] ?? defaultCatColor;
             return (
-              <article
+              <Link
                 key={item.id}
-                className="rounded-3xl p-8 card-glow transition-all border"
+                href={`/news/${item.id}`}
+                className="group block rounded-3xl p-8 card-glow transition-all border hover:opacity-90"
                 style={{ background: "var(--card)", borderColor: "var(--green-border)" }}
               >
                 <div className="flex items-center gap-3 mb-4">
@@ -61,10 +64,13 @@ export default function NewsPage() {
                 <h2 className="text-2xl font-bold mb-3 leading-snug" style={{ fontFamily: "Montserrat, sans-serif", color: "var(--text)" }}>
                   {lang === "ka" ? item.titleKa : item.title}
                 </h2>
-                <p className="leading-relaxed" style={{ color: "var(--text-2)" }}>
+                <p className="leading-relaxed mb-4" style={{ color: "var(--text-2)" }}>
                   {lang === "ka" ? item.excerptKa : item.excerpt}
                 </p>
-              </article>
+                <span className="inline-flex items-center gap-1 text-sm font-medium group-hover:gap-2 transition-all" style={{ color: "var(--green)" }}>
+                  {lang === "ka" ? "სრულად წაკითხვა" : "Read more"} <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
             );
           })}
         </div>
@@ -74,9 +80,10 @@ export default function NewsPage() {
           {news.slice(1).map((item) => {
             const colors = categoryColorMap[item.category] ?? defaultCatColor;
             return (
-              <article
+              <Link
                 key={item.id}
-                className="rounded-2xl p-6 card-glow transition-all group border"
+                href={`/news/${item.id}`}
+                className="group block rounded-2xl p-6 card-glow transition-all border hover:opacity-90"
                 style={{ background: "var(--card)", borderColor: "var(--card-border)" }}
               >
                 <div className="flex items-center gap-2 mb-3">
@@ -92,10 +99,13 @@ export default function NewsPage() {
                 <h3 className="font-semibold text-base leading-snug mb-2 transition-opacity group-hover:opacity-70" style={{ color: "var(--text)" }}>
                   {lang === "ka" ? item.titleKa : item.title}
                 </h3>
-                <p className="text-sm line-clamp-3 leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                <p className="text-sm line-clamp-3 leading-relaxed mb-3" style={{ color: "var(--text-muted)" }}>
                   {lang === "ka" ? item.excerptKa : item.excerpt}
                 </p>
-              </article>
+                <span className="inline-flex items-center gap-1 text-xs font-medium group-hover:gap-2 transition-all" style={{ color: "var(--green)" }}>
+                  {lang === "ka" ? "სრულად" : "Read more"} <ArrowRight className="w-3 h-3" />
+                </span>
+              </Link>
             );
           })}
         </div>

@@ -23,9 +23,17 @@ export default function CompanyMap({ companies, selected, onSelect }: Props) {
       document.head.appendChild(css);
     }
 
+    let cancelled = false;
+
     const init = async () => {
-      if (!mapRef.current || mapInstanceRef.current) return;
+      if (!mapRef.current) return;
       const L = (await import("leaflet")).default;
+
+      if (cancelled || !mapRef.current) return;
+
+      // თუ container უკვე initialized-ია — გავასუფთავოთ
+      const el = mapRef.current as HTMLElement & { _leaflet_id?: number };
+      if (el._leaflet_id) delete el._leaflet_id;
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -58,6 +66,7 @@ export default function CompanyMap({ companies, selected, onSelect }: Props) {
 
     init();
     return () => {
+      cancelled = true;
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
