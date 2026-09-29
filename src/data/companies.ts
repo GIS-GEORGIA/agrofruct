@@ -73,7 +73,14 @@ export const companies: Company[] = [
     area: 85,
     description: "Premium citrus producer on the Black Sea coast, exporting Adjarian mandarines to EU and Gulf markets.",
     descriptionKa: "პრემიუმ ციტრუსის მწარმოებელი შავი ზღვის სანაპიროზე, ექსპორტი EU და ყურეს ქვეყნებში.",
-    panoramaUrl: "https://pannellum.org/images/alma.jpg",
+    panoramaUrl: "/panoramas/adjara-1.jpg",
+    scenes: [
+      { url: "/panoramas/adjara-1.jpg", label: "Citrus Grove",  labelKa: "ციტრუსის ბაღი" },
+      { url: "/panoramas/adjara-2.jpg", label: "Field View",    labelKa: "ველის ხედი" },
+    ],
+    hotspots: [
+      { pitch: -3, yaw: 60, text: "Mandarine trees, Black Sea coast", textKa: "მანდარინის ხეები, შავი ზღვის სანაპირო" },
+    ],
     phone: "+995 32 213 45 67",
     email: "office@adjaracitrus.ge",
   },
